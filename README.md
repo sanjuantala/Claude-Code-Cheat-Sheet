@@ -1,2 +1,5 @@
-# Claude-Code-Cheat-Sheet
-Most comprehensive Claude Code cheat sheet — keyboard shortcuts, slash commands, CLI flags, MCP servers, memory files, skills, agents, env vars. Auto-updated daily. Printable A4 landscape.
+# Claude Code Cheat Sheet
+
+[Open the cheat sheet](https://sanjuantala.github.io/Claude-Code-Cheat-Sheet/)
+
+A quick reference for keyboard shortcuts, slash commands, CLI flags, MCP servers, memory files, skills, agents, and environment variables. Switch between Mac and Windows shortcuts or print it in A4 landscape.

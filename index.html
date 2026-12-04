@@ -1509,11 +1509,13 @@
                 if (/Mac|iPhone|iPod|iPad/.test(p) || /Mac/.test(ua)) return 'mac';
                 return 'win';
             }
-            // v2: reset old hardcoded preference, use auto-detect
-            if (localStorage.getItem('cc-os') && !localStorage.getItem('cc-os-manual')) {
-                localStorage.removeItem('cc-os');
-            }
-            var saved = localStorage.getItem('cc-os') || detectOS();
+            var saved;
+            try {
+                if (localStorage.getItem('cc-os-manual')) {
+                    var preference = localStorage.getItem('cc-os');
+                    if (preference === 'mac' || preference === 'win') saved = preference;
+                }
+            } catch {}
 
             function apply(os) {
                 btns.forEach(function (b) { b.classList.toggle('active', b.dataset.os === os); });
@@ -1532,15 +1534,20 @@
                     }
                     // Esc, Enter, Tab, letters, arrows etc. — unchanged
                 });
-
-                localStorage.setItem('cc-os', os);
             }
 
             btns.forEach(function (btn) {
-                btn.addEventListener('click', function () { localStorage.setItem('cc-os-manual', '1'); apply(btn.dataset.os); });
+                btn.addEventListener('click', function () {
+                    var os = btn.dataset.os;
+                    apply(os);
+                    try {
+                        localStorage.setItem('cc-os', os);
+                        localStorage.setItem('cc-os-manual', '1');
+                    } catch {}
+                });
             });
 
-            apply(saved);
+            apply(saved || detectOS());
         })();
     </script>
 </body>
